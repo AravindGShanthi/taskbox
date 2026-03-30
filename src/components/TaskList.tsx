@@ -1,4 +1,4 @@
-import type { TaskData } from '../types';
+
 import type { RootState, AppDispatch } from '../lib/store';
 
 import { useDispatch, useSelector } from 'react-redux';
@@ -6,17 +6,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import { updateTaskState } from '../lib/store';
 
 import Task from './Task';
-
-type TaskListProps = {
-  /** Checks if it's in loading state */
-  loading?: boolean;
-  /** The list of tasks */
-  tasks: TaskData[];
-  /** Event to change the task to pinned */
-  onPinTask: (id: string) => void;
-  /** Event to change the task to archived */
-  onArchiveTask: (id: string) => void;
-};
 
 export default function TaskList() {
   const tasks = useSelector((state: RootState) => {
